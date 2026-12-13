@@ -149,13 +149,13 @@ function stageBase() {
   world.laneIndex = 0; // Left Eddy
   world.lureIndex = 2; // Deep Jig
   world.targetId = 'golden-mahseer';
-  world.coins = 235;
-  world.runCoins = 235;
+  world.coins = 215;
+  world.runCoins = 215;
   world.castsMade = 9;
   world.caughtCount = 2;
   world.codex = new Set(['pool-perch', 'first-light-trout', 'foam-chub']);
   world.catchLog = [
-    { speciesId: 'first-light-trout', name: 'First-Light Trout', kg: 1.6, value: 205, note: 'sold +205c', order: false },
+    { speciesId: 'first-light-trout', name: 'First-Light Trout', kg: 1.6, value: 215, note: 'sold +215c', order: false },
     { speciesId: 'pool-perch', name: 'Pool Perch', kg: 1.1, value: 0, note: 'market crate 1/2', order: true },
   ];
   world.bestCatch = world.catchLog[0];
@@ -204,9 +204,9 @@ function stageShot(name) {
       'first-light-trout', 'foam-chub', 'boulder-barb', 'rapid-pike', 'slot-eel',
       'golden-mahseer', 'gorge-trout', 'seam-darter']);
     world.catchLog = [
-      { speciesId: 'golden-mahseer', name: 'Golden Mahseer', kg: 6.4, value: 640, note: 'sold +640c', order: false },
+      { speciesId: 'golden-mahseer', name: 'Golden Mahseer', kg: 6.4, value: 696, note: 'sold +696c', order: false },
       { speciesId: 'gorge-trout', name: 'Gorge Trout', kg: 1.9, value: 0, note: 'market crate 1/2', order: true },
-      { speciesId: 'slot-eel', name: 'Slot Eel', kg: 2.1, value: 215, note: 'sold +215c', order: false },
+      { speciesId: 'slot-eel', name: 'Slot Eel', kg: 2.1, value: 242, note: 'sold +242c', order: false },
     ];
     world.bestCatch = world.catchLog[0];
     world.orders[0].have = 1;

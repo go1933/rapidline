@@ -182,8 +182,8 @@ function drawDilemma(ctx, world) {
   const decisionClock = anchoredChoice || world.anchoredCastsLeft > 0 ? world.clock - ev.anchorCost : world.clock;
   const marginDrift = Math.max(0, Math.round(180 - decisionClock));
   const marginAnchor = Math.max(0, marginDrift - ev.anchorCost);
-  text(ctx, fighting ? 'THE DECISION YOU MADE — EV Mahseer + order, fight success 85% inside q'
-    : 'GOLDEN MAHSEER EDDY — anchor or drift?  EV Mahseer + order, fight success 85% inside q',
+  text(ctx, fighting ? 'THE DECISION YOU MADE — EV includes 85% fight success'
+    : 'GOLDEN MAHSEER EDDY — anchor or drift? EV includes 85% fight success',
   640, y - 12, 15.5, INK, 'center', '800');
   const chip = (cx, title, evValue, lines, chosen, color, action) => {
     ctx.fillStyle = chosen ? 'rgba(242,193,78,0.92)' : 'rgba(16,26,34,0.9)';
@@ -365,7 +365,7 @@ function drawAudit(ctx, world) {
     ['Campaign coins', world.coins + 'c'],
     ['Fish landed / lost', world.caughtCount + ' / ' + world.fishLost],
     ['Casts made', String(world.castsMade)],
-    ['Anchors used', world.anchorsUsed + '  (' + world.anchorDelay + 's of daylight)'],
+    ['Anchors used', world.anchorsUsed + '  (' + world.anchorDelay + 's gorge delay)'],
     ['Codex', codexCount(world) + '/20 species'],
   ];
   rows.forEach((row, i) => {
