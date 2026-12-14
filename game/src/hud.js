@@ -17,7 +17,7 @@ export const clickRegions = [];
 
 const INK = '#f4ecd8';
 const DIM = '#c9bfa4';
-const PANEL = 'rgba(16,26,34,0.86)';
+const PANEL = 'rgba(16,26,34,0.78)';
 const PANEL_EDGE = 'rgba(244,236,216,0.28)';
 const GOLD = '#f2c14e';
 const TEAL = '#57c7b8';
