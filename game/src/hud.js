@@ -182,9 +182,16 @@ function drawDilemma(ctx, world) {
   const decisionClock = anchoredChoice || world.anchoredCastsLeft > 0 ? world.clock - ev.anchorCost : world.clock;
   const marginDrift = Math.max(0, Math.round(180 - decisionClock));
   const marginAnchor = Math.max(0, marginDrift - ev.anchorCost);
-  text(ctx, fighting ? 'THE DECISION YOU MADE — EV includes 85% fight success'
-    : 'GOLDEN MAHSEER EDDY — anchor or drift? EV includes 85% fight success',
-  640, y - 12, 15.5, INK, 'center', '800');
+  const caption = fighting ? 'THE DECISION YOU MADE — EV includes 85% fight success'
+    : 'GOLDEN MAHSEER EDDY — anchor or drift? EV includes 85% fight success';
+  ctx.save();
+  ctx.font = '800 17px system-ui, "Segoe UI", sans-serif';
+  const captionW = ctx.measureText(caption).width + 36;
+  ctx.fillStyle = 'rgba(12,20,28,0.78)';
+  roundRect(ctx, 640 - captionW / 2, y - 36, captionW, 28, 14);
+  ctx.fill();
+  ctx.restore();
+  text(ctx, caption, 640, y - 16, 17, INK, 'center', '800');
   const chip = (cx, title, evValue, lines, chosen, color, action) => {
     ctx.fillStyle = chosen ? 'rgba(242,193,78,0.92)' : 'rgba(16,26,34,0.9)';
     roundRect(ctx, cx, y, 302, 84, 14);
@@ -194,12 +201,12 @@ function drawDilemma(ctx, world) {
     ctx.stroke();
     const ink = chosen ? '#23180c' : INK;
     const dim = chosen ? '#5d4620' : DIM;
-    text(ctx, title, cx + 16, y + 30, 19, ink, 'left', '800');
-    text(ctx, 'EV ' + evValue + 'c', cx + 286, y + 34, 25, chosen ? '#23180c' : GOLD, 'right', '800');
+    text(ctx, title, cx + 16, y + 31, 21, ink, 'left', '800');
+    text(ctx, 'EV ' + evValue + 'c', cx + 286, y + 36, 31, chosen ? '#23180c' : GOLD, 'right', '800');
     lines.forEach((line, i) => text(ctx, line, cx + 16, y + 54 + i * 20, 12.5, dim));
     if (!fighting) clickRegions.push({ x: cx, y, w: 302, h: 84, action });
   };
-  chip(322, '⚓ ANCHOR HERE', ev.anchorEV, [
+  chip(322, '⚓ ANCHOR', ev.anchorEV, [
     ev.anchorCasts + ' casts at ' + ev.anchorBite + '% · Mahseer ' + ev.mahseerPrice + 'c',
     '−' + ev.anchorCost + 's daylight · margin ' + marginDrift + '→' + marginAnchor + 's · Gorge ×' + ev.gorgeCastsAnchor,
   ], anchoredChoice, GOLD, 'anchor');

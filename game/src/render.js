@@ -194,14 +194,36 @@ function drawBouldersAndEddies(ctx, stretch, drift, world) {
 
 function drawFishShadows(ctx, world) {
   if (world.phase === PHASE_FIGHT || world.phase === PHASE_LANDED) return;
+  if (world.screen === 'atlas' || world.screen === 'audit') return;
   const target = targetSpecies(world);
   const x = laneX(world, world.laneIndex) + 185 + Math.sin(world.time * 0.8) * 22;
   const y = 438 + Math.cos(world.time * 0.63) * 14;
-  const size = target.price >= 400 ? 238 : target.price >= 200 ? 196 : 158;
+  const size = target.price >= 400 ? 292 : target.price >= 200 ? 228 : 182;
+  // cast arc from the raft toward the eddy: the action reads at thumbnail size
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,246,232,0.85)';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([2, 9]);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x - size * 0.95, y - 96);
+  ctx.quadraticCurveTo(x - size * 0.45, y - size * 0.85, x - size * 0.08, y - size * 0.3);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#f2c14e';
+  ctx.beginPath();
+  ctx.arc(x - size * 0.08, y - size * 0.3, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
   // gold target ring in the water so the featured fish reads at thumbnail size
   ctx.save();
+  ctx.strokeStyle = 'rgba(242,193,78,0.35)';
+  ctx.lineWidth = 11;
+  ctx.beginPath();
+  ctx.ellipse(x, y, size * 0.62, size * 0.34, 0, 0, Math.PI * 2);
+  ctx.stroke();
   ctx.strokeStyle = 'rgba(242,193,78,0.95)';
-  ctx.lineWidth = 4;
+  ctx.lineWidth = 5;
   ctx.setLineDash([16, 10]);
   ctx.beginPath();
   ctx.ellipse(x, y, size * 0.62, size * 0.34, 0, 0, Math.PI * 2);
@@ -221,10 +243,10 @@ function drawFishShadows(ctx, world) {
   // label chip above the ring: name + price, matching the target card
   ctx.save();
   const label = target.name.toUpperCase() + ' · ' + target.price + 'c';
-  ctx.font = '800 19px system-ui, "Segoe UI", sans-serif';
-  const w = ctx.measureText(label).width + 30;
-  ctx.fillStyle = 'rgba(12,20,28,0.88)';
-  roundRect(ctx, x - w / 2, y - size * 0.34 - 44, w, 32, 16);
+  ctx.font = '800 23px system-ui, "Segoe UI", sans-serif';
+  const w = ctx.measureText(label).width + 36;
+  ctx.fillStyle = 'rgba(12,20,28,0.9)';
+  roundRect(ctx, x - w / 2, y - size * 0.34 - 50, w, 38, 19);
   ctx.fill();
   ctx.strokeStyle = 'rgba(242,193,78,0.9)';
   ctx.lineWidth = 2;
@@ -232,7 +254,7 @@ function drawFishShadows(ctx, world) {
   ctx.fillStyle = '#f2c14e';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillText(label, x, y - size * 0.34 - 21);
+  ctx.fillText(label, x, y - size * 0.34 - 23);
   ctx.restore();
   // companions in species colours so the eddy reads alive
   ctx.save();
